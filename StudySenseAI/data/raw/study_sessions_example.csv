@@ -1,0 +1,3 @@
+session_id,location_id,session_start_datetime,duration_minutes,noise_level,crowding_level,concentration_score,notes
+SES001,LOC001,2026-11-01 09:00:00,120,2,2,8,SYNTHETIC EXAMPLE
+SES002,LOC002,2026-11-02 18:30:00,90,4,4,5,SYNTHETIC EXAMPLE

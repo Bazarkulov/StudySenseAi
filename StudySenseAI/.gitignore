@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+.streamlit/secrets.tomles
+data/processed/*.sqlite3
+models/concentration_real*
+.DS_Store

@@ -1,0 +1,88 @@
+{
+  "data_source": "synthetic",
+  "selected_model": "Linear Regression",
+  "n_sessions": 12000,
+  "split": {
+    "train": 8400,
+    "validation": 1800,
+    "test": 1800
+  },
+  "validation": [
+    {
+      "model": "Linear Regression",
+      "validation_mae": 1.1343197075406704,
+      "validation_rmse": 1.4109486238793767,
+      "conditional_mae": 1.0082195267791543,
+      "conditional_rmse": 1.2389996307586357
+    },
+    {
+      "model": "Extra Trees",
+      "validation_mae": 1.143413731748416,
+      "validation_rmse": 1.4232998435138602,
+      "conditional_mae": 1.0245354936903015,
+      "conditional_rmse": 1.2600292708869425
+    },
+    {
+      "model": "Voting Regressor",
+      "validation_mae": 1.1468904775911508,
+      "validation_rmse": 1.4225837828436305,
+      "conditional_mae": 1.0132445522304752,
+      "conditional_rmse": 1.2436415623217423
+    },
+    {
+      "model": "Gradient Boosting",
+      "validation_mae": 1.1501852693795447,
+      "validation_rmse": 1.4222496785480947,
+      "conditional_mae": 1.0056696911982743,
+      "conditional_rmse": 1.2349110334749676
+    },
+    {
+      "model": "Random Forest",
+      "validation_mae": 1.1647596187608886,
+      "validation_rmse": 1.450213038401922,
+      "conditional_mae": 1.0230981088541842,
+      "conditional_rmse": 1.257623405916776
+    },
+    {
+      "model": "Decision Tree",
+      "validation_mae": 1.1683741181692877,
+      "validation_rmse": 1.4471681804072183,
+      "conditional_mae": 1.0325719189021625,
+      "conditional_rmse": 1.2680267037276818
+    },
+    {
+      "model": "Mean baseline",
+      "validation_mae": 1.3562634920634922,
+      "validation_rmse": 1.6971481556555097,
+      "conditional_mae": 1.3562634920634922,
+      "conditional_rmse": 1.6971481556555097
+    }
+  ],
+  "test_operational": {
+    "mae": 1.1597977888325055,
+    "rmse": 1.4537401789745732
+  },
+  "test_conditional": {
+    "mae": 0.9956380071931377,
+    "rmse": 1.2526801804454066
+  },
+  "test_type_only": {
+    "mae": 1.1881298803300828,
+    "rmse": 1.4732618849524122
+  },
+  "test_mean_baseline": {
+    "mae": 1.3676797385620916,
+    "rmse": 1.7234411407496935
+  },
+  "features": [
+    "duration_minutes",
+    "noise_level",
+    "crowding_level",
+    "hour",
+    "day_of_week",
+    "time_period",
+    "location_type"
+  ],
+  "selection": "Lowest validation MAE with estimated conditions; never use holdout for selection. Deployment refitted on all data after evaluation.",
+  "sklearn_version": "1.8.0"
+}

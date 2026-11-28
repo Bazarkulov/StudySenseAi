@@ -1,0 +1,7 @@
+# StudySense AI - current-location patch
+
+Extract this archive **into your existing StudySenseAI project directory**, allowing replacement of `app.py` and `src/location_service.py`. The `src/geolocation.py` and `src/geolocation_frontend/` files must remain together. No new Python dependencies are required. This patch includes the previous live-map, API-key loading, and supermarket-category fixes. It does not include or replace your `.streamlit/secrets.toml`, trained model, CSVs, or feedback database. If you have edited either replacement file yourself, merge your changes first.
+
+Restart with `streamlit run app.py`. Open the application via `http://localhost:8501` or HTTPS. Select **Live Kakao search > Current location > Detect from browser > Use my current location**. Grant browser permission and press **Find study locations**. Blue marker = search origin; red = recommended venues. Manual coordinate input is available when permission or browser location fails. Offline mode works from any coordinate but covers only the existing offline catalogue.
+
+No model retraining is necessary. Automated validation: 18 Python tests and 6 mocked JavaScript scenarios passed. Actual Streamlit browser rendering, browser geolocation and live Kakao requests have not been tested in this environment. The feature requires browser permission and a secure context, and accuracy varies by device. Location coordinates are used in session state, not persisted in the study-session database; live searches send them to Kakao as the search center.

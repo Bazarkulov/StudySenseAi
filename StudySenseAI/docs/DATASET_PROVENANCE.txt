@@ -1,0 +1,24 @@
+STUDYSENSE AI - DATASET V2 (2026-11-28)
+
+CONTENTS
+- campuses.csv: 2 campus reference points (Inha University, Incheon National University).
+- locations.csv: 37 real publicly listed venues (14 Library, 12 Cafe, 11 Study cafe).
+- study_sessions.csv: 12,000 SYNTHETIC sessions for 32 venues, 2026-01-02 to 2026-11-27, Korea local time.
+- kakao_location_ids.csv: separate mapping with 37 rows, initially unresolved; no IDs fabricated.
+- resolve_kakao_ids.py: official Kakao Local keyword search with manual identity confirmation and resume.
+- generate_sessions.py: reproducible synthetic generator (default seed 42, standard Python library only).
+
+DATA PROVENANCE AND LIMITATIONS
+The first 13 venues and both campuses retain their original internal identifiers. The 24 added venues were matched to public business or library listings and independently sourced address/building coordinates. URLs are in the notes column. LOC037 uses a campus address point rather than an exact cafe coordinate. Listings and published hours are not live-verified; some hours are unknown. A Kakao search URL is not a confirmed Kakao place URL or an official venue website. Access to university libraries or study cafes may require credentials or payment. The 12,000 synthetic sessions replace rather than append to the previous simulation. They are not real student observations; location references are solely for demonstration. Never load these sessions as real historical observations or into a production history table. Scores are generated with assumed effects from noise, crowding, duration, time and location category plus random variation. They cannot demonstrate real-world predictive accuracy. Time windows are conservative simulations, not actual historical operating records. Five venues are intentionally without synthetic sessions (LOC012, LOC013, LOC014, LOC036, LOC037) for cold-start testing. The literal backslash-n typo at the end of the campus and location template headers was normalized to 'notes'. Other column names/order remain unchanged. CSV encoding: UTF-8.
+
+KAKAO ID RESOLUTION
+1. Extract the ZIP and run: python resolve_kakao_ids.py
+2. Enter a Kakao REST API key when prompted (or set the environment variable KAKAO_REST_API_KEY).
+3. Confirm only exact place matches by name, branch and address. Press Enter to skip or r to search again.
+4. The resolver writes confirmed IDs and URLs to kakao_location_ids.csv and resumes on later runs. Unmatched IDs remain blank. Never substitute Google place IDs for Kakao IDs.
+5. Join locations.csv and kakao_location_ids.csv on location_id, then use the pair provider/provider_place_id for API matching. Only real recorded sessions should count toward production history.
+The resolver passed syntax checks but live requests were not tested (no API key provided). Kakao place pages were not accessible from the research environment.
+
+REGENERATE DEMO SESSIONS
+python generate_sessions.py --sessions 12000 --seed 42
+This overwrites study_sessions.csv with synthetic data. Use --output to save a separate file.
